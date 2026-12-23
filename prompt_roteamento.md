@@ -1,20 +1,21 @@
 # Prompts de roteamento — Agente CX Olist
 
-Este documento registra a evolução do roteamento automático descrita na entrega da Fase 3.
+Este documento registra a evolução dos prompts de roteamento automático desenvolvidos na Fase 3 do projeto.
 
 ## 1. Contexto das versões
 
 - **Agente original:** utiliza o `SYSTEM_PROMPT` e cinco ferramentas.
-- **Roteamento experimental V1/V2:** acrescenta ferramentas compacta e detalhada ao conjunto original, chegando a sete ferramentas. A V2 também incorpora regras adicionais de interpretação de gravidade.
-- **Roteamento V3:** introduz a ferramenta `consultar_resumo_executivo_cx`, calculada deterministicamente em Python, e utiliza `PROMPT_V3`.
-- **Fidelidade V3 reforçada:** há uma variante `PROMPT_V3_REFORCADO`, que acrescenta regras para preservar classificações e indicadores. No documento, ela é criada como agente experimental separado; os testes de regressão finais descritos adiante voltam a utilizar `agente_cx_roteamento_v3`.
+- **Roteamento experimental V1/V2:** acrescenta ferramentas de consulta consolidada e investigação detalhada ao conjunto original, totalizando sete ferramentas. A V2 também incorpora regras adicionais de interpretação de gravidade.
+- **Roteamento V3:** incorpora a ferramenta `consultar_resumo_executivo_cx`, calculada deterministicamente em Python, e utiliza o `PROMPT_V3`. O agente V3 é criado com oito ferramentas.
+- **Variante experimental reforçada:** o `PROMPT_V3_REFORCADO` acrescenta regras adicionais de fidelidade analítica, mas permanece separado do agente final de roteamento V3.
 
-**Atenção para a leitura do código:** a versão final de roteamento V3 é criada com `PROMPT_V3` e `create_react_agent`. O resumo executivo com governança e controle de criticidade é implementado também por funções determinísticas em Python. Não se deve afirmar que todas essas funções estão incorporadas ao prompt do LLM.
+**Importante:** o agente final de roteamento V3 utiliza `PROMPT_V3`. O resumo executivo, as validações de consistência e o controle de criticidade também são implementados por funções determinísticas em Python. Portanto, não se deve atribuir exclusivamente ao prompt funcionalidades implementadas no código.
 
 ## 2. Prompt de roteamento inicial — V1/V2
 
 ```text
 ROTEAMENTO DE CONSULTAS DE DIVERGÊNCIAS OLIST
+
 - Para indicadores, percentuais, temas, cruzamentos, distribuição temporal e resumo executivo: use consultar_cx_consolidado.
 - Para relato original, evidências textuais, investigação individual e comparação detalhada de pedido: use validar_divergencias_cx_v8.
 - Escolha automaticamente, sem pedir ao usuário o nome da ferramenta. Evite chamadas redundantes.
@@ -53,7 +54,7 @@ REGRAS ADICIONAIS DE INTERPRETAÇÃO
 
 ## 4. Prompt do agente com roteamento automático — V3
 
-Este é o prompt associado à criação de `agente_cx_roteamento_v3` no notebook.
+Esta é a versão do prompt associada à criação de `agente_cx_roteamento_v3` no notebook.
 
 ```text
 Você é um agente de Experiência do Cliente
@@ -86,26 +87,52 @@ REGRAS DE INTERPRETAÇÃO
 8. Diferencie problemas de experiência do cliente
    de possíveis divergências operacionais.
 
-9. Não considere entrega posterior à avaliação
-   como divergência automática.
+9. Interprete corretamente os campos temporais:
+   - review_creation_date representa a data de envio
+     da pesquisa de satisfação.
+   - review_answer_timestamp representa o momento
+     em que o consumidor respondeu à pesquisa.
+   - A resposta à pesquisa não representa necessariamente
+     a data de contato, reclamação ou abertura de chamado
+     no SAC.
 
-10. Não apresente indícios como falhas confirmadas.
+10. Utilize a comparação entre a resposta à pesquisa
+    e a data de entrega como evidência cronológica
+    e contextual, não como confirmação de falha.
 
-11. Não atribua gravidade alta, média ou baixa
+    Uma entrega posterior à resposta não comprova,
+    isoladamente, uma divergência operacional.
+    Uma entrega anterior à resposta também não comprova
+    que o consumidor recebeu corretamente o pedido
+    ou que o problema foi resolvido.
+
+    Não utilize exclusivamente a temporalidade
+    para confirmar, descartar ou alterar
+    uma classificação contextual.
+
+11. Quando as datas necessárias estiverem ausentes,
+    informe que a informação temporal é insuficiente.
+    Não infira uma sequência cronológica sem evidências.
+
+12. Não apresente indícios como falhas confirmadas.
+    Diferencie registros operacionais, relatos
+    dos consumidores e possíveis divergências.
+
+13. Não atribua gravidade alta, média ou baixa
     sem evidências específicas de impacto.
-
-12. Quando não houver evidências suficientes,
+    Quando não houver dados suficientes,
     informe "Criticidade não determinada".
 
-13. Responda em português, de forma objetiva.
-
-14. Não generalize resultados da amostra
+14. Responda em português, de forma objetiva,
+    e não generalize os resultados da amostra
     para toda a base Olist.
 ```
 
 ## 5. Regras adicionais de fidelidade — variante experimental reforçada
 
-O documento também define uma versão reforçada do prompt V3. Ela é registrada abaixo para rastreabilidade, sem apresentá-la como se fosse necessariamente a configuração usada nos testes finais do agente V3.
+O notebook também registra uma variante experimental denominada `PROMPT_V3_REFORCADO`. Ela acrescenta regras de fidelidade analítica ao prompt V3.
+
+Essa variante foi criada como um agente experimental separado e não deve ser confundida com o prompt utilizado pelo agente final de roteamento V3.
 
 ```text
 REGRAS OBRIGATÓRIAS DE FIDELIDADE
@@ -154,11 +181,27 @@ REGRAS OBRIGATÓRIAS DE FIDELIDADE
 
 ## 6. Lógica de seleção das ferramentas na V3
 
+O agente seleciona as ferramentas conforme a intenção da consulta:
+
 - **Panoramas, resumos executivos e indicadores consolidados:** `consultar_resumo_executivo_cx`.
 - **Investigação individual e evidências textuais:** `validar_divergencias_cx_v8`.
-- **Consultas específicas:** demais ferramentas, conforme a necessidade da pergunta.
-- **Governança:** não transformar indícios em falhas comprovadas; não atribuir gravidade sem evidência específica; preservar classificações e resultados calculados em Python.
+- **Consultas específicas:** demais ferramentas disponíveis, conforme a necessidade da pergunta.
+- **Governança:** preservação das classificações e dos resultados calculados em Python, distinção entre problemas de experiência do cliente e possíveis divergências operacionais, e controle de criticidade.
 
-## 7. Observação sobre validação
+O agente V3 final possui oito ferramentas. A V2 permanece preservada como versão anterior, com sete ferramentas.
 
-O notebook registra testes de roteamento executivo e detalhado, verificações de consistência do resumo, controle determinístico de criticidade e testes de regressão. A existência do código de teste não significa, por si só, que todos os testes tenham sido aprovados em toda execução. Consulte as saídas efetivamente preservadas no notebook para verificar os resultados.
+## 7. Observações sobre validação e governança
+
+O notebook contém testes de roteamento executivo e detalhado, verificações de consistência do resumo, controle determinístico de criticidade e testes de regressão.
+
+A regressão final registrada no notebook verificou cinco condições:
+
+- Presença dos 13 pedidos únicos no resumo oficial;
+- Preservação das seis classificações finais;
+- Preservação das três categorias de divergência;
+- Controle da criticidade;
+- Indicação da necessidade de validação humana.
+
+As cinco verificações foram aprovadas na execução registrada.
+
+As classificações de divergência são indicativas e não comprovam falhas operacionais. A análise temporal também não substitui evidências operacionais ou validação humana.
