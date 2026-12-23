@@ -34,7 +34,7 @@ Durante o desenvolvimento, foram avaliadas configurações distintas do agente:
 
 - **Agente CX original:** estrutura com cinco ferramentas, voltada à consulta e análise de informações de experiência do cliente.
 - **Protótipo experimental de roteamento:** ampliação da estrutura para testar a seleção automática de ferramentas conforme a intenção da pergunta.
-- **Versão V3:** evolução do roteamento, com ferramenta de consolidação para indicadores e resumo executivo, ferramenta de validação de divergências e melhorias de consistência na avaliação de criticidade.
+- **Versão V3:** evolução do roteamento, com ferramenta de consolidação para indicadores e resumo executivo, ferramenta de validação de divergências e melhorias no controle conservador da atribuição de criticidade.
 
 A versão V3 é a referência para os resultados descritos neste documento. A configuração experimental intermediária não deve ser confundida com a implementação final documentada.
 
@@ -146,7 +146,9 @@ O modelo permanece responsável por interpretar solicitações, selecionar ferra
 
 ### 6.2 Controle de criticidade
 
-Também foi aprimorado o tratamento da criticidade. A avaliação deve considerar a gravidade da ocorrência e o nível de confirmação das evidências, sem transformar automaticamente um relato em fato confirmado.
+Também foi aprimorado o tratamento da criticidade. O tratamento da criticidade foi aprimorado para evitar atribuições de gravidade sem evidências suficientes.
+
+Na execução final, a criticidade permaneceu como "Criticidade não determinada" para os 13 pedidos analisados. Essa abordagem preserva a distinção entre indícios, evidências e ocorrências confirmadas, mantendo a necessidade de avaliação humana.
 
 Essa separação é importante para evitar conclusões excessivas, especialmente quando há divergência entre o status sistêmico e a informação apresentada pelo consumidor.
 
