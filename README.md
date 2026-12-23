@@ -4,31 +4,40 @@
 
 Este projeto apresenta o desenvolvimento de uma solução baseada em Inteligência Artificial Agêntica aplicada ao contexto do marketplace Olist.
 
-A proposta contempla a identificação de oportunidades de transformação, definição de uma arquitetura multiagente e implementação de agentes especializados para apoiar processos de negócio.
+A proposta contempla a identificação de oportunidades de transformação, definição de uma arquitetura multiagente e implementação de agentes especializados para apoiar processos de negócio, análise de dados e tomada de decisão.
 
 ## 2. Desenvolvimento
 
 ### Fase 1 — Diagnóstico Estratégico
+
 Análise do cenário do marketplace, identificação de problemas operacionais e oportunidades de aplicação de Inteligência Artificial.
 
 ### Fase 2 — Arquitetura da Solução
+
 Desenho da arquitetura multiagente, definição das responsabilidades dos agentes, possibilidades de interação, níveis de autonomia e priorização dos casos de uso.
 
 ### Fase 3 — Implementação
-Desenvolvimento e testes de um agente especializado em Customer Experience (CX), com roteamento automático de solicitações e utilização de ferramentas para consulta e análise de dados.
+
+Desenvolvimento e testes de um agente especializado em Customer Experience (CX), com roteamento automático de solicitações, utilização de ferramentas especializadas e validações programáticas para apoiar a análise das ocorrências.
 
 ## 3. Agente CX
 
-O agente CX foi desenvolvido para analisar pedidos com atraso e relatos de não recebimento, considerando:
+O agente CX foi desenvolvido para analisar pedidos com atraso e relatos de não recebimento, utilizando dados do marketplace e ferramentas especializadas.
+
+Entre suas principais funcionalidades estão:
 
 - Consulta de avaliações dos consumidores.
 - Análise de indicadores de experiência do cliente.
 - Identificação de pedidos com atraso.
 - Diferenciação entre status registrado no sistema e relato do consumidor.
-- Identificação de registros duplicados.
-- Classificação e consolidação das ocorrências.
-- Avaliação da gravidade e do nível de confirmação.
-- Apresentação de evidências e limitações.
+- Identificação de registros duplicados entre consultas.
+- Classificação individual e consolidação das ocorrências por tema.
+- Avaliação da gravidade e do nível de confirmação das ocorrências.
+- Identificação de possíveis divergências entre informações operacionais e relatos dos consumidores.
+- Geração de resumo executivo com evidências e limitações.
+- Roteamento automático entre fluxos de análise, conforme a natureza da solicitação.
+
+A implementação contempla também validações programáticas e testes de regressão para verificar a consistência das classificações, consolidações e resultados apresentados.
 
 ## 4. Tecnologias utilizadas
 
@@ -36,14 +45,18 @@ O agente CX foi desenvolvido para analisar pedidos com atraso e relatos de não 
 - LangChain
 - Groq / LLM
 - Google Colab
-- IA Agêntica e ferramentas especializadas
+- Inteligência Artificial Agêntica
+- Ferramentas especializadas e validações programáticas
 
-## 5. Arquivo da implementação
+## 5. Artefatos da implementação
 
-O notebook `agente_cx_olist.ipynb` apresenta a implementação técnica do agente, incluindo sua configuração, ferramentas, instruções e testes.
+O repositório disponibiliza os seguintes materiais:
+
+- **Notebook de implementação:** código do agente CX, configuração do modelo, ferramentas, instruções, roteamento automático e testes.
+- **testes_e_resultados.md:** documentação dos cenários de teste, verificações de regressão e resultados observados.
 
 ## 6. Objetivo
 
-Este repositório complementa a entrega acadêmica, disponibilizando os artefatos técnicos para consulta e avaliação da implementação desenvolvida.
+Este repositório complementa a entrega acadêmica, disponibilizando os artefatos técnicos para consulta e avaliação da implementação desenvolvida na Fase 3 do Tech Challenge.
 
 **Tech Challenge — Olist | IA Agêntica**
