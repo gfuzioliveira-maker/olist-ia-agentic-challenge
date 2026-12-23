@@ -70,7 +70,7 @@ solicitação:
   -----------------------------------------------------------------------
   Tipo de solicitação                 Ferramenta direcionada
   ----------------------------------- -----------------------------------
-  Indicadores, percentuais e resumo   `consultar_cx_consolidado`
+  Indicadores, percentuais e resumo   `consultar_resumo_executivo_cx`
   consolidado de CX                   
 
   Relatos de consumidores,            `validar_divergencias_cx_v8`
@@ -140,7 +140,7 @@ O comportamento esperado foi:
 
 1.  identificar a intenção predominante da pergunta;
 2.  direcionar consultas de indicadores e consolidação para
-    `consultar_cx_consolidado`;
+    `consultar_resumo_executivo_cx`;
 3.  direcionar relatos e investigação de divergências para
     `validar_divergencias_cx_v8`;
 4.  manter as ferramentas originais para consultas específicas já
@@ -152,26 +152,21 @@ agente que recebe solicitações em linguagem natural.
 
 ### 5.4 Regressão final
 
-Após as correções da versão V3, foram registradas **cinco verificações
-de regressão aprovadas**.
+Após as correções da versão V3, foram implementadas cinco verificações de regressão no notebook.
 
-As verificações foram realizadas para avaliar a preservação do
-comportamento esperado após as alterações. O escopo de regressão
-contemplou os seguintes aspectos funcionais:
+As verificações foram estruturadas para avaliar:
 
--   funcionamento do fluxo de roteamento;
--   direcionamento de consultas consolidadas à ferramenta
-    correspondente;
--   direcionamento de investigações de relatos e divergências à
-    ferramenta correspondente;
--   geração do resumo executivo por lógica determinística em Python;
--   aplicação mais conservadora dos critérios de criticidade, evitando
-    classificações sem evidência suficiente.
+- Presença do total de pedidos únicos analisados no resumo executivo;
+- Preservação das classificações esperadas;
+- Identificação de possíveis divergências operacionais;
+- Controle da atribuição de criticidade;
+- Indicação de necessidade de validação humana.
 
-O histórico confirma cinco verificações aprovadas, mas não contém uma
-ata individualizada com entradas, saídas e evidências de cada execução.
-Portanto, esta seção registra o resultado consolidado sem atribuir
-identificadores ou resultados individuais não preservados.
+Os testes utilizam critérios automatizados em Python para verificar a consistência das informações apresentadas.
+
+**Status da validação:** a confirmação da aprovação das cinco verificações depende da execução das respectivas células e da preservação dos resultados obtidos. A existência do código de teste, isoladamente, não comprova sua aprovação.
+
+Os resultados efetivos deverão ser registrados após a execução da regressão no ambiente de desenvolvimento.
 
 ## 6. Problemas identificados e melhorias implementadas
 
