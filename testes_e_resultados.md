@@ -92,25 +92,23 @@ O roteamento automático representa uma evolução em relação à seleção man
 
 ### 5.4 Regressão final
 
-Após as correções da versão V3, foram implementadas cinco verificações automatizadas de regressão no notebook.
+Após as correções da versão V3 e a evolução das rotinas determinísticas de validação e consolidação (V4 a V8), foram executadas cinco verificações automatizadas de regressão no notebook.
 
-As verificações avaliam:
+As verificações avaliaram:
 
-- Presença dos 13 pedidos únicos analisados no resumo executivo;
-- Preservação das 7 classificações esperadas;
-- Identificação das 4 divergências operacionais;
-- Controle da atribuição de criticidade;
-- Indicação da necessidade de validação humana.
+- **13_pedidos:** presença dos 13 pedidos únicos analisados no resumo executivo.
+- **6_classificacoes:** preservação das seis classificações finais identificadas na validação.
+- **3_categorias_divergencia:** presença das três categorias de divergência e respectivas quantidades no resumo executivo.
+- **criticidade_controlada:** manutenção do controle de criticidade, sem atribuição automática de gravidade não determinada.
+- **validacao_humana:** indicação explícita da necessidade de validação humana.
 
-Os testes utilizam critérios automatizados em Python para verificar a consistência das informações apresentadas.
-
-**Resultado da execução — Etapa 87: Regressão final do resumo oficial.**
+Resultado da execução — Etapa 87: Regressão final do resumo oficial.
 
 ```text
 === REGRESSÃO FINAL ===
 13_pedidos -> True
-7_classificacoes -> True
-4_divergencias -> True
+6_classificacoes -> True
+3_categorias_divergencia -> True
 criticidade_controlada -> True
 validacao_humana -> True
 
@@ -118,11 +116,9 @@ STATUS:
 APROVADO
 ```
 
-**Status da validação: APROVADO — 5 de 5 verificações automatizadas concluídas com sucesso.**
+**Status da validação: APROVADO — 5 de 5 verificações automatizadas.**
 
-A execução demonstrou conformidade com os critérios definidos para a regressão final, oferecendo evidências de consistência das classificações, identificação de divergências, controle de criticidade e preservação da validação humana.
-
-A aprovação está limitada aos cenários e critérios efetivamente contemplados pelos testes automatizados, não substituindo a avaliação humana dos resultados.
+Os testes verificaram a consistência do resumo executivo com os dados consolidados e os critérios definidos para a regressão. A aprovação está limitada aos cenários e critérios efetivamente contemplados, não substituindo a avaliação humana dos resultados.
 
 ## 6. Problemas identificados e melhorias implementadas
 
@@ -140,9 +136,13 @@ Os testes exploratórios foram importantes para identificar limitações na inte
 
 Uma das melhorias relevantes da V3 foi separar a consolidação quantitativa da geração textual do modelo.
 
-O resumo executivo passou a utilizar lógica determinística em Python para produzir informações consolidadas. Essa abordagem reduz a dependência do modelo de linguagem para cálculos e agregações, favorecendo consistência e reprodutibilidade.
+O resumo executivo utiliza lógica determinística em Python para produzir informações consolidadas. Essa abordagem reduz a dependência do modelo de linguagem para cálculos e agregações, favorecendo consistência e reprodutibilidade.
 
-O modelo permanece relevante para interpretar solicitações, acionar ferramentas e apoiar a análise qualitativa. Já os cálculos e consolidações definidos por regras devem ser realizados por código sempre que possível.
+A evolução das rotinas de validação, da V4 à V8, incorporou verificações de integridade, classificação de possíveis divergências operacionais, consolidação de temas e distribuição temporal.
+
+A análise temporal utiliza a data de resposta do consumidor à pesquisa de satisfação (`review_answer_timestamp`) e a data efetiva de entrega (`order_delivered_customer_date`). Essa comparação descreve a relação cronológica entre a resposta à pesquisa e a entrega, mas não identifica necessariamente o momento de abertura de uma reclamação ou contato com o SAC.
+
+O modelo permanece responsável por interpretar solicitações, selecionar ferramentas e apoiar a análise qualitativa. Os cálculos e as consolidações definidos por regras são realizados por código sempre que possível.
 
 ### 6.2 Controle de criticidade
 
@@ -152,16 +152,63 @@ Essa separação é importante para evitar conclusões excessivas, especialmente
 
 ## 7. Resultados observados
 
-A evolução do protótipo demonstrou os seguintes resultados funcionais:
+A execução final da cadeia de validação V4–V8 e do resumo executivo determinístico apresentou os seguintes resultados no subconjunto de 13 pedidos analisados:
 
-- O agente recebe perguntas em linguagem natural e utiliza ferramentas para consultar informações de pedidos e avaliações.
-- O fluxo contempla a identificação de atrasos, relatos de não recebimento e divergências entre informações sistêmicas e relatos.
-- A versão V3 incorpora roteamento automático conforme a intenção da solicitação.
-- A consolidação do resumo executivo utiliza lógica determinística em Python.
-- A regressão final da versão V3 foi aprovada nas cinco verificações automatizadas, conforme resultados apresentados na seção 5.4.
-- Os testes exploratórios contribuíram para tornar a análise de criticidade mais conservadora e reduzir conclusões sem evidência suficiente.
+**7.1 Classificações finais**
 
-Esses resultados demonstram a implementação e a validação funcional de um protótipo de análise de CX. Não representam, por si só, validação em produção, ganho financeiro comprovado ou avaliação estatística de desempenho em escala.
+| Classificação | Pedidos |
+|---|---:|
+| Possível divergência de não recebimento | 8 |
+| Possível recebimento parcial | 1 |
+| Sem divergência de entrega identificada | 1 |
+| Possível divergência: recebimento relatado | 1 |
+| Reclamação de atraso | 1 |
+| Problema no local de entrega | 1 |
+| **Total** | **13** |
+
+Foram identificadas seis classificações finais distintas.
+
+**7.2 Categorias de divergência**
+
+| Categoria | Pedidos | Percentual |
+|---|---:|---:|
+| Possível divergência operacional | 10 | 76,9% |
+| Sem divergência operacional identificada | 2 | 15,4% |
+| Problema de experiência do cliente | 1 | 7,7% |
+| **Total** | **13** | **100%** |
+
+As dez possíveis divergências operacionais representam indícios que requerem investigação. Não constituem comprovação de falha operacional.
+
+**7.3 Distribuição temporal**
+
+| Relação temporal | Pedidos | Percentual |
+|---|---:|---:|
+| Entrega posterior à resposta à pesquisa | 9 | 69,2% |
+| Entrega anterior à resposta à pesquisa | 3 | 23,1% |
+| Informação temporal insuficiente | 1 | 7,7% |
+| **Total** | **13** | **100%** |
+
+A temporalidade é utilizada como informação contextual. Entrega posterior à resposta à pesquisa não comprova, isoladamente, falha operacional; da mesma forma, entrega anterior não comprova que a reclamação tenha sido resolvida.
+
+**7.4 Temas de experiência do cliente**
+
+- Não recebimento relatado: 9 pedidos (69,2%).
+- Recebimento parcial: 1 pedido (7,7%).
+- Atraso relatado: 1 pedido (7,7%).
+- Produto danificado: 1 pedido (7,7%).
+- Problema no local de entrega: 1 pedido (7,7%).
+
+Foram identificados temas secundários em 7 pedidos, totalizando 8 ocorrências: atraso relatado (3), solicitação de reembolso (3) e problema de comunicação (2).
+
+**7.5 Validação e regressão**
+
+A validação determinística da V8 foi concluída com status `VALIDADO`, contemplando 13 pedidos únicos, seis classificações finais e consistência das contagens de classificações e temporalidade.
+
+A regressão final do resumo executivo foi aprovada nas cinco verificações automatizadas (5/5).
+
+A criticidade permaneceu não determinada para os 13 registros, preservando a necessidade de validação humana quando a análise exigir avaliação de gravidade ou decisão operacional.
+
+Esses resultados demonstram a implementação e a validação funcional de um protótipo de análise de CX. Não representam validação em produção, ganho financeiro comprovado ou avaliação estatística de desempenho em escala.
 
 ## 8. Limitações do protótipo
 
@@ -203,13 +250,13 @@ Para uma evolução segura do protótipo, recomenda-se manter os seguintes princ
 
 A reprodução depende da disponibilidade das bases, das bibliotecas e do modelo configurado no momento da execução. Versões de dependências ou modelos podem mudar ao longo do tempo.
 
-## 11. Conclusão
+### 11. Conclusão
 
 Os testes realizados demonstram a evolução do Agente CX de uma estrutura de consulta e análise para um protótipo com roteamento automático de solicitações, validação de divergências e consolidação determinística de resultados.
 
-A versão V3 representa uma evolução funcional relevante para a Fase 3: além de estruturar o comportamento do agente, o projeto passou a contemplar execução, testes exploratórios, correções e verificações de regressão.
+A versão V3 representa a evolução funcional do agente com roteamento automático. As rotinas determinísticas desenvolvidas e refinadas nas versões V4 a V8 ampliaram os mecanismos de validação, consistência e rastreabilidade dos resultados.
 
-A aprovação das cinco verificações automatizadas na regressão final reforça a consistência do comportamento do protótipo nos cenários avaliados.
+A execução final apresentou validação `VALIDADO` para os 13 pedidos analisados e aprovação nas cinco verificações automatizadas de regressão.
 
 O resultado deve ser entendido como um protótipo funcional de apoio à análise de experiência do cliente, ainda não como uma solução completa de atendimento omnicanal ou uma arquitetura multiagente operacional em produção.
 
@@ -217,4 +264,4 @@ O resultado deve ser entendido como um protótipo funcional de apoio à análise
 
 **Projeto:** Olist IA Agêntica Tech Challenge — Fase 3  
 **Componente:** Agente de Experiência do Cliente (CX)  
-**Versão documentada:** V3 — roteamento automático, consolidação determinística e validação de divergências
+**Versão documentada:** Agente V3 — roteamento automático; cadeia determinística de validação e consolidação V4–V8.
