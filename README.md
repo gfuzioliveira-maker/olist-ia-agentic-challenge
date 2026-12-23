@@ -79,10 +79,12 @@ Os resultados são restritos ao subconjunto analisado e não representam estimat
 
 ## 6. Artefatos do projeto
 
-O repositório disponibiliza:
+O repositório disponibiliza os seguintes materiais:
 
-- **`agente_cx_olist.ipynb`** — notebook com a implementação do agente, ferramentas, configuração do modelo, roteamento automático e testes.
-- **`testes_e_resultados.md`** — documentação dos cenários avaliados, resultados, verificações de regressão e limitações.
+* **agente_cx_olist.ipynb:** notebook com o código do agente CX, configuração do modelo, ferramentas, instruções, roteamento automático e testes.
+* **prompt_roteamento.md:** histórico de evolução dos prompts e documentação das regras de roteamento e interpretação utilizadas na versão V3.
+* **system_prompt.md:** registro do prompt-base original do agente CX.
+* **testes_e_resultados.md:** documentação dos cenários de teste, verificações de regressão, resultados observados e limitações da implementação.
 
 ## 7. Limitações e governança
 
