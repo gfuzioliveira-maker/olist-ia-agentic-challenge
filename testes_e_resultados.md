@@ -92,22 +92,26 @@ O roteamento automático representa uma evolução em relação à seleção man
 
 ### 5.4 Regressão final
 
-Após as correções da versão V3 e a evolução das rotinas determinísticas de validação e consolidação (V4 a V8), foram executadas cinco verificações automatizadas de regressão no notebook.
+Após as correções de classificação, consolidação e governança, foram executadas cinco verificações automatizadas de regressão no notebook.
 
-As verificações avaliaram:
+As verificações avaliam:
 
-- **13_pedidos:** presença dos 13 pedidos únicos analisados no resumo executivo.
-- **6_classificacoes:** preservação das seis classificações finais identificadas na validação.
-- **3_categorias_divergencia:** presença das três categorias de divergência e respectivas quantidades no resumo executivo.
-- **criticidade_controlada:** manutenção do controle conservador de criticidade, com indicação de “Criticidade não determinada” quando não há evidências suficientes para atribuir gravidade.
-- **validacao_humana:** indicação explícita da necessidade de validação humana.
+- Presença dos 12 pedidos únicos analisados no resumo executivo;
+- Preservação das 5 classificações finais esperadas;
+- Identificação das 3 categorias de divergência;
+- Controle conservador da atribuição de criticidade;
+- Indicação da necessidade de validação humana.
 
-Resultado da execução — Etapa 87: Regressão final do resumo oficial.
+Os testes utilizam critérios automatizados em Python para verificar a consistência das informações apresentadas.
+
+Antes da regressão final, também foi executada uma validação de consistência entre os modos detalhado e compacto, confirmando a correspondência dos dados consolidados.
+
+**Resultado da execução — Etapa 87: Regressão final do resumo oficial.**
 
 ```text
 === REGRESSÃO FINAL ===
-13_pedidos -> True
-6_classificacoes -> True
+12_pedidos -> True
+5_classificacoes -> True
 3_categorias_divergencia -> True
 criticidade_controlada -> True
 validacao_humana -> True
@@ -116,9 +120,13 @@ STATUS:
 APROVADO
 ```
 
-**Status da validação: APROVADO — 5 de 5 verificações automatizadas.**
+Status da validação: **APROVADO — 5 de 5 verificações automatizadas concluídas com sucesso.**
 
-Os testes verificaram a consistência do resumo executivo com os dados consolidados e os critérios definidos para a regressão. A aprovação está limitada aos cenários e critérios efetivamente contemplados, não substituindo a avaliação humana dos resultados.
+A regressão confirmou a consistência dos critérios definidos para a versão atual da consolidação, incluindo a quantidade de pedidos, classificações, categorias de divergência, controle de criticidade e preservação da validação humana.
+
+A aprovação está limitada aos cenários e critérios efetivamente contemplados pelos testes automatizados, não substituindo a avaliação humana dos resultados.
+
+---
 
 ## 6. Problemas identificados e melhorias implementadas
 
@@ -154,78 +162,118 @@ Essa separação é importante para evitar conclusões excessivas, especialmente
 
 ## 7. Resultados observados
 
-A execução final da cadeia de validação V4–V8 e do resumo executivo determinístico apresentou os seguintes resultados no subconjunto de 13 pedidos analisados:
+A evolução do protótipo demonstrou os seguintes resultados funcionais:
 
-**7.1 Classificações finais**
+- O agente recebe perguntas em linguagem natural e utiliza ferramentas para consultar informações de pedidos e avaliações.
+- O fluxo contempla a identificação de atrasos, relatos de não recebimento e possíveis divergências entre informações sistêmicas e relatos dos consumidores.
+- A versão V3 incorpora roteamento automático conforme a intenção da solicitação.
+- A consolidação do resumo executivo utiliza lógica determinística em Python.
+- A validação final da consolidação considera **12 pedidos únicos**, após a exclusão de um pedido cancelado da identificação de candidatos a divergência de recebimento.
+- Foram preservadas **5 classificações finais** e **3 categorias de divergência** na consolidação atualizada.
+- A regressão final foi aprovada nas cinco verificações automatizadas.
+- Os testes exploratórios contribuíram para tornar a análise de criticidade mais conservadora e reduzir conclusões sem evidência suficiente.
 
-| Classificação | Pedidos |
+### 7.1 Resumo executivo da consolidação final
+
+O resumo executivo da versão validada apresentou os seguintes resultados:
+
+| Indicador | Resultado |
 |---|---:|
-| Possível divergência de não recebimento | 8 |
-| Possível recebimento parcial | 1 |
-| Sem divergência de entrega identificada | 1 |
-| Possível divergência: recebimento relatado | 1 |
-| Reclamação de atraso | 1 |
-| Problema no local de entrega | 1 |
-| **Total** | **13** |
+| Pedidos únicos analisados | 12 |
+| Não recebimento relatado | 9 (75,0%) |
+| Recebimento parcial | 1 (8,3%) |
+| Atraso relatado | 1 (8,3%) |
+| Problema no local de entrega | 1 (8,3%) |
 
-Foram identificadas seis classificações finais distintas.
+### 7.2 Temas secundários
 
-**7.2 Categorias de divergência**
+Foram identificados temas secundários em 7 pedidos, totalizando 8 ocorrências:
 
-| Categoria | Pedidos | Percentual |
+| Tema secundário | Ocorrências |
+|---|---:|
+| Atraso relatado | 3 |
+| Solicitação de reembolso | 3 |
+| Problema de comunicação | 2 |
+| **Total** | **8** |
+
+As ocorrências secundárias não representam necessariamente pedidos distintos, pois um mesmo pedido pode apresentar mais de um tema.
+
+### 7.3 Classificações finais
+
+A consolidação apresentou cinco classificações finais:
+
+| Classificação | Pedidos | Percentual |
 |---|---:|---:|
-| Possível divergência operacional | 10 | 76,9% |
-| Sem divergência operacional identificada | 2 | 15,4% |
-| Problema de experiência do cliente | 1 | 7,7% |
-| **Total** | **13** | **100%** |
+| Possível divergência de não recebimento | 8 | 66,7% |
+| Possível recebimento parcial | 1 | 8,3% |
+| Sem divergência de entrega identificada | 1 | 8,3% |
+| Reclamação de atraso | 1 | 8,3% |
+| Problema no local de entrega | 1 | 8,3% |
+| **Total** | **12** | **100%** |
 
-As dez possíveis divergências operacionais representam indícios que requerem investigação. Não constituem comprovação de falha operacional.
+### 7.4 Distribuição temporal
 
-**7.3 Distribuição temporal**
+A análise temporal apresentou a seguinte distribuição:
 
 | Relação temporal | Pedidos | Percentual |
 |---|---:|---:|
-| Entrega posterior à resposta à pesquisa | 9 | 69,2% |
-| Entrega anterior à resposta à pesquisa | 3 | 23,1% |
-| Informação temporal insuficiente | 1 | 7,7% |
-| **Total** | **13** | **100%** |
+| Entrega posterior à resposta à pesquisa | 9 | 75,0% |
+| Entrega anterior à resposta à pesquisa | 3 | 25,0% |
+| **Total** | **12** | **100%** |
 
-A temporalidade é utilizada como informação contextual. Entrega posterior à resposta à pesquisa não comprova, isoladamente, falha operacional; da mesma forma, entrega anterior não comprova que a reclamação tenha sido resolvida.
+A comparação utiliza a data de resposta à pesquisa de satisfação e a data de entrega registrada. Essa relação temporal é descritiva e não comprova, isoladamente, a existência de falha operacional.
 
-**7.4 Temas de experiência do cliente**
+### 7.5 Categorias de divergência
 
-- Não recebimento relatado: 9 pedidos (69,2%).
-- Recebimento parcial: 1 pedido (7,7%).
-- Atraso relatado: 1 pedido (7,7%).
-- Produto danificado: 1 pedido (7,7%).
-- Problema no local de entrega: 1 pedido (7,7%).
+A consolidação apresentou três categorias:
 
-Foram identificados temas secundários em 7 pedidos, totalizando 8 ocorrências: atraso relatado (3), solicitação de reembolso (3) e problema de comunicação (2).
+| Categoria | Pedidos | Percentual |
+|---|---:|---:|
+| Possível divergência operacional | 9 | 75,0% |
+| Sem divergência operacional identificada | 2 | 16,7% |
+| Problema de experiência do cliente | 1 | 8,3% |
+| **Total** | **12** | **100%** |
 
-**7.5 Validação e regressão**
+As classificações são indicativas e dependem da análise das evidências disponíveis. Uma possível divergência não representa, por si só, uma falha operacional confirmada.
 
-A validação determinística da V8 foi concluída com status `VALIDADO`, contemplando 13 pedidos únicos, seis classificações finais e consistência das contagens de classificações e temporalidade.
+### 7.6 Governança e criticidade
 
-A regressão final do resumo executivo foi aprovada nas cinco verificações automatizadas (5/5).
+Na consolidação final:
 
-A criticidade permaneceu não determinada para os 13 registros, preservando a necessidade de validação humana quando a análise exigir avaliação de gravidade ou decisão operacional.
+- Pedidos avaliados: 12.
+- Pedidos com criticidade não determinada: 12.
+- Gravidade alta, média ou baixa: não atribuída.
+- Classificações de divergência: indicativas.
+- Priorização de investigação: não comprova gravidade.
+- Validação humana: necessária antes de ações operacionais.
+- Status do controle: **APROVADO**.
 
-Esses resultados demonstram a implementação e a validação funcional de um protótipo de análise de CX. Não representam validação em produção, ganho financeiro comprovado ou avaliação estatística de desempenho em escala.
+A ausência de atribuição de gravidade representa uma decisão conservadora diante das evidências disponíveis, evitando transformar relatos ou possíveis divergências em ocorrências confirmadas.
+
+Os resultados são restritos à amostra analisada e não permitem generalizações estatísticas para toda a operação da Olist.
+
+---
 
 ## 8. Limitações do protótipo
 
 As limitações a seguir devem ser consideradas na interpretação dos resultados:
 
 1. **Escopo de dados:** a análise depende das informações disponíveis nas bases utilizadas. Dados ausentes, desatualizados ou inconsistentes podem limitar a conclusão.
-2. **Amostragem:** o teste com 13 pedidos é um cenário delimitado e não permite generalizar o desempenho para todos os pedidos da Olist.
-3. **Dependência de serviços externos:** a execução depende da disponibilidade e dos limites de uso do provedor do modelo.
-4. **Validação humana:** análises sensíveis e decisões operacionais devem permanecer sujeitas à revisão humana.
-5. **Atendimento individual:** o protótipo ainda não implementa uma jornada completa de resposta individual ao consumidor.
-6. **Integração com canais:** não há integração operacional implementada com WhatsApp ou outro canal de atendimento.
-7. **Orquestração multiagente:** o acionamento operacional de outros agentes, como Logística ou Seller Success, não está implementado nesta entrega.
-8. **Execução de ações:** o protótipo não realiza, de forma autônoma, reembolso, alteração de pedido, contato com vendedor ou outras ações transacionais.
+2. **Amostragem:** o teste exploratório inicial utilizou um subconjunto de 13 pedidos. Após os ajustes de classificação e consolidação, a versão final validada considerou 12 pedidos únicos. Esse conjunto delimitado não permite generalizar o desempenho para todos os pedidos da Olist.
+3. **Interpretação de divergências:** possíveis divergências identificadas pelo agente são indicativas e não representam falhas operacionais confirmadas.
+4. **Análise temporal:** a comparação considera a resposta do consumidor à pesquisa de satisfação e a data de entrega registrada, não a data comprovada de abertura de uma reclamação.
+5. **Criticidade:** a gravidade das ocorrências permaneceu não determinada nos 12 pedidos analisados. A priorização de investigação não equivale à atribuição de gravidade.
+6. **Dependência de serviços externos:** a execução depende da disponibilidade e dos limites de uso do provedor do modelo.
+7. **Validação humana:** análises sensíveis e decisões operacionais devem permanecer sujeitas à revisão humana.
+8. **Atendimento individual:** o protótipo ainda não implementa uma jornada completa de resposta individual ao consumidor.
+9. **Integração com canais:** não há integração operacional implementada com WhatsApp ou outro canal de atendimento.
+10. **Orquestração multiagente:** o acionamento operacional de outros agentes, como Logística ou Seller Success, não está implementado nesta entrega.
+11. **Execução de ações:** o protótipo não realiza, de forma autônoma, reembolso, alteração de pedido, contato com vendedor ou outras ações transacionais.
 
 Durante os experimentos com o provedor do modelo também foram observadas limitações de requisição, incluindo respostas de limite de tokens por minuto (429) e de tamanho de requisição (413). Esses eventos devem ser considerados aspectos operacionais do ambiente de experimentação, e não resultados de qualidade do agente.
+
+---
+
 
 ## 9. Governança e cuidados de uso
 
@@ -252,15 +300,18 @@ Para uma evolução segura do protótipo, recomenda-se manter os seguintes princ
 
 A reprodução depende da disponibilidade das bases, das bibliotecas e do modelo configurado no momento da execução. Versões de dependências ou modelos podem mudar ao longo do tempo.
 
-### 11. Conclusão
+## 11. Conclusão
 
 Os testes realizados demonstram a evolução do Agente CX de uma estrutura de consulta e análise para um protótipo com roteamento automático de solicitações, validação de divergências e consolidação determinística de resultados.
 
-A versão V3 representa a evolução funcional do agente com roteamento automático. As rotinas determinísticas desenvolvidas e refinadas nas versões V4 a V8 ampliaram os mecanismos de validação, consistência e rastreabilidade dos resultados.
+A versão V3 representa uma evolução funcional relevante para a Fase 3: além de estruturar o comportamento do agente, o projeto passou a contemplar execução, testes exploratórios, correções e verificações automatizadas de regressão.
 
-A execução final apresentou validação `VALIDADO` para os 13 pedidos analisados e aprovação nas cinco verificações automatizadas de regressão.
+Após os ajustes na identificação de candidatos e na consolidação dos dados, a versão final passou a considerar 12 pedidos únicos, preservando cinco classificações finais e três categorias de divergência.
+
+A regressão final foi aprovada nas cinco verificações automatizadas, confirmando os critérios definidos para a versão atual do protótipo. O controle de criticidade permaneceu conservador, sem atribuição de gravidade não sustentada pelas evidências, e a validação humana foi mantida como requisito para decisões operacionais.
 
 O resultado deve ser entendido como um protótipo funcional de apoio à análise de experiência do cliente, ainda não como uma solução completa de atendimento omnicanal ou uma arquitetura multiagente operacional em produção.
+
 
 ---
 
