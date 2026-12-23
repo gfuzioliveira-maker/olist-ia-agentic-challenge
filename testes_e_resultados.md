@@ -99,7 +99,7 @@ As verificações avaliaram:
 - **13_pedidos:** presença dos 13 pedidos únicos analisados no resumo executivo.
 - **6_classificacoes:** preservação das seis classificações finais identificadas na validação.
 - **3_categorias_divergencia:** presença das três categorias de divergência e respectivas quantidades no resumo executivo.
-- **criticidade_controlada:** manutenção do controle de criticidade, sem atribuição automática de gravidade não determinada.
+- **criticidade_controlada:** manutenção do controle conservador de criticidade, com indicação de “Criticidade não determinada” quando não há evidências suficientes para atribuir gravidade.
 - **validacao_humana:** indicação explícita da necessidade de validação humana.
 
 Resultado da execução — Etapa 87: Regressão final do resumo oficial.
