@@ -64,7 +64,7 @@ Na validação final, foi analisado um subconjunto de 13 pedidos.
 
 As possíveis divergências operacionais representam situações que exigem investigação adicional. Não constituem confirmação automática de falha operacional.
 
-A regressão final foi aprovada em todos os cinco critérios automatizados, incluindo consistência das classificações, categorias de divergência, controle de criticidade e preservação da necessidade de validação humana.
+A regressão final foi aprovada em todos os cinco critérios automatizados, incluindo a presença dos pedidos analisados no resumo executivo, a preservação das classificações finais, a identificação das categorias de divergência, o controle conservador da criticidade e a indicação da necessidade de validação humana.
 
 Os resultados são restritos ao subconjunto analisado e não representam estimativas para toda a operação da Olist.
 
@@ -92,7 +92,7 @@ O protótipo foi desenvolvido para experimentação e validação da aplicação
 
 Nesta versão, não contempla integração com canais reais de atendimento, consulta transacional em sistemas de produção ou execução automática de ações operacionais.
 
-As classificações de possíveis divergências não representam falhas confirmadas. A criticidade não é determinada automaticamente, e situações que possam gerar impacto sobre clientes exigem avaliação humana.
+As classificações de possíveis divergências não representam falhas confirmadas. A criticidade é tratada de forma conservadora: quando não há evidências suficientes para atribuir gravidade, o agente informa "Criticidade não determinada". Situações que possam gerar impacto sobre clientes exigem avaliação humana.
 
 A solução também considera a separação entre interpretação do modelo e processamento determinístico, buscando preservar rastreabilidade e consistência dos resultados.
 
@@ -100,7 +100,7 @@ A solução também considera a separação entre interpretação do modelo e pr
 
 Este repositório complementa a entrega acadêmica da Fase 3 do Olist IA Agêntica Tech Challenge, demonstrando a evolução do desenho conceitual para um protótipo funcional, com testes, validações e documentação técnica.
 
-O desenvolvimento estabelece uma base para futuras evoluções da arquitetura multiagente proposta na Fase 2.
+O desenvolvimento estabelece uma base técnica para futuras evoluções da arquitetura multiagente proposta na Fase 2, incluindo a possível integração com agentes especializados em Logística, Seller Success e Marketing.
 
 ---
 
