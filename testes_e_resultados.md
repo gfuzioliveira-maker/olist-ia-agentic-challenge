@@ -192,7 +192,7 @@ Para uma evolução segura do protótipo, recomenda-se manter os seguintes princ
 
 ## 10. Como reproduzir os testes
 
-1. Acesse o notebook `Baixar_Agente_CX_Olist_com_Roteamento_Automático_(_ipynb).ipynb` no repositório.
+1. Acesse o notebook `agente_cx_olist.ipynb` no repositório.
 2. Abra o notebook no Google Colab.
 3. Disponibilize os arquivos de dados esperados pelo notebook.
 4. Configure a chave da Groq nos secrets do Colab, utilizando o nome de variável esperado pelo código.
