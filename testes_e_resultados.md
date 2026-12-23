@@ -156,7 +156,7 @@ O modelo permanece responsável por interpretar solicitações, selecionar ferra
 
 Também foi aprimorado o tratamento da criticidade. O tratamento da criticidade foi aprimorado para evitar atribuições de gravidade sem evidências suficientes.
 
-Na execução final, a criticidade permaneceu como "Criticidade não determinada" para os 13 pedidos analisados. Essa abordagem preserva a distinção entre indícios, evidências e ocorrências confirmadas, mantendo a necessidade de avaliação humana.
+Na execução final, a criticidade permaneceu como "Criticidade não determinada" para os 12 pedidos analisados. Essa abordagem preserva a distinção entre indícios, evidências e ocorrências confirmadas, mantendo a necessidade de avaliação humana.
 
 Essa separação é importante para evitar conclusões excessivas, especialmente quando há divergência entre o status sistêmico e a informação apresentada pelo consumidor.
 
